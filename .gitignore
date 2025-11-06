@@ -1,0 +1,19 @@
+# Node modules
+node_modules
+
+# dotenv environment variables file
+.env
+
+# Log files
+*.log
+
+# npm-debug.log*
+npm-debug.log*
+
+# IDE files
+.vscode/
+.idea/
+
+# OS generated files
+.DS_Store
+Thumbs.db
