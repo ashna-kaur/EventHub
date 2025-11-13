@@ -20,7 +20,7 @@ const registerUserToEvent = async (eventId, userId) => {
   const registration = await Registration.create({ event: eventId, user: userId });
 
   // Send real-time notification
-  sendRealtimeNotification(event.creatorId.toString(), 'registration', {
+  notifyRealTime(event.creatorId.toString(), 'registration', {
     eventId: event._id,
     eventName: event.title,
     userId: userId,
@@ -42,7 +42,7 @@ const unregisterFromEvent = async (eventId, userId) => {
   // Optionally send a notification for unregistration as well
   const event = await Event.findById(eventId);
   if (event) {
-    sendRealtimeNotification(event.creatorId.toString(), 'unregistration', {
+    notifyRealTime(event.creatorId.toString(), 'unregistration', {
       eventId: event._id,
       eventName: event.title,
       userId: userId,

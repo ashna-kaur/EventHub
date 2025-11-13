@@ -1,6 +1,7 @@
 import asyncHandler from 'express-async-handler';
 import Report from '../models/Report.js';
 import { AppError } from '../middlewares/errorHandler.js';
+import { notifyRealTime } from '../socket/socketHandler.js';
 
 // @desc    Create a new report
 // @route   POST /api/reports
@@ -18,6 +19,14 @@ const createReport = asyncHandler(async (req, res) => {
     reportedEntityId,
     reportedEntityType,
     reason,
+  });
+
+  notifyRealTime(null, 'reportCreated', {
+    reportId: report._id,
+    reportedEntityId: report.reportedEntityId,
+    reportedEntityType: report.reportedEntityType,
+    reason: report.reason,
+    reporterId: report.reporterId,
   });
 
   res.status(201).json(report);

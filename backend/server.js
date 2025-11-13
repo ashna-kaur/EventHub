@@ -13,6 +13,8 @@ connectDB();
 // Start HTTP server
 const server = app.listen(PORT, () => {
   console.log(`🚀 Server running on port ${PORT}`);
+  console.log(`🌐 Accessible at: http://localhost:${PORT}`);
+  console.log(`📝 MongoDB URI: ${process.env.MONGO_URI}`);
   console.log(`📝 Environment: ${process.env.NODE_ENV}`);
 });
 

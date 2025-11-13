@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Manage Events</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css"> <!-- New CSS for admin panel -->
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo"><a href="/index.html">EventHub Admin</a></h1>
+                <ul class="nav-links">
+                    <li><a href="/index.html">Home</a></li>
+                    <li><a href="#" id="logout-btn">Logout</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container admin-container">
+        <h2>Manage Pending Events</h2>
+        <div id="pending-events-grid" class="events-grid"></div>
+        <div id="empty-state" class="empty-state" style="display: none;">
+            <h3>No Pending Events</h3>
+            <p>All events have been reviewed.</p>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 EventHub. All rights reserved.</p>
+    </footer>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="../js/script.js"></script>
+    <script src="../js/socket-client.js"></script>
+    <script src="../js/admin-events.js"></script> <!-- New JS for admin logic -->
+</body>
+</html>

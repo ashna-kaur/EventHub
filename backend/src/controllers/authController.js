@@ -1,5 +1,6 @@
 
 
+import crypto from 'crypto';
 import asyncHandler from 'express-async-handler';
 import { registerUser, findUserByEmail } from '../services/userService.js'; // ✅ include .js
 import { generateToken } from '../utils/jwt.js';
@@ -105,7 +106,8 @@ const forgotPasswordController = asyncHandler(async (req, res) => {
         await sendEmail({
             email: user.email,
             subject: 'Your password reset token (valid for 10 min)',
-            message,
+            template: 'passwordReset',
+            data: { resetURL },
         });
 
         res.status(200).json({

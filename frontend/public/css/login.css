@@ -1,0 +1,186 @@
+/*******************************
+ * Login Page Styles
+ *******************************/
+
+/* Main container */
+.login-container {
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Page title */
+.login-title {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #333;
+    font-size: 2.5rem;
+    font-weight: 600;
+}
+
+/* Form container */
+.login-form {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 2.5rem;
+}
+
+/* Form groups */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #333;
+    font-weight: 500;
+    font-size: 1rem;
+}
+
+.form-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid #e1e5e9;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+    box-sizing: border-box;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #4CAF50;
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+}
+
+/* Remember me checkbox */
+.remember-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.remember-checkbox {
+    margin-right: 0.5rem;
+}
+
+.remember-label {
+    color: #666;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+/* Submit button */
+.login-submit {
+    background-color: #4CAF50;
+    color: white;
+    padding: 1rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.3s ease;
+}
+
+.login-submit:hover {
+    background-color: #45a049;
+}
+
+.login-submit:active {
+    transform: translateY(1px);
+}
+
+/* Additional links */
+.form-links {
+    text-align: center;
+    margin-top: 1.5rem;
+}
+
+.form-link {
+    color: #4CAF50;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+.form-link:hover {
+    color: #45a049;
+    text-decoration: underline;
+}
+
+.form-links .separator {
+    color: #ccc;
+    margin: 0 0.5rem;
+}
+
+/* Error messages */
+.error-message {
+    color: #f44336;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+    display: none;
+}
+
+.form-group.error .form-input {
+    border-color: #f44336;
+}
+
+.form-group.error .error-message {
+    display: block;
+}
+
+/* Success message */
+.success-message {
+    background-color: #d4edda;
+    color: #155724;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    display: none;
+}
+
+/* Loading state */
+.login-submit.loading {
+    position: relative;
+    color: transparent;
+}
+
+.login-submit.loading::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 50%;
+    left: 50%;
+    margin-left: -10px;
+    margin-top: -10px;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .login-container {
+        padding: 1rem;
+    }
+    
+    .login-title {
+        font-size: 2rem;
+    }
+    
+    .login-form {
+        padding: 1.5rem;
+    }
+}

@@ -1,6 +1,12 @@
 // Sending notification emails
  import nodemailer from 'nodemailer';
+import ejs from 'ejs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import { AppError } from '../utils/errorHandler.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 // Create a transporter using SMTP
 const transporter = nodemailer.createTransport({
@@ -15,11 +21,13 @@ const transporter = nodemailer.createTransport({
 
 const sendEmail = async (options) => {
     try {
+        const html = await ejs.renderFile(path.join(__dirname, '../views', `${options.template}.ejs`), options.data);
+
         await transporter.sendMail({
             from: '"EventHub" <no-reply@eventhub.com>',
             to: options.email,
             subject: options.subject,
-            text: options.message,
+            html: html,
         });
     } catch (error) {
         console.error('Error sending email:', error);

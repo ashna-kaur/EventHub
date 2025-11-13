@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Events • EventHub</title>
+  <link rel="stylesheet" href="../css/index.css">
+  <link rel="stylesheet" href="../css/my-events.css">
+</head>
+<body>
+  <header class="navbar">
+    <h1>🎟️ EventHub</h1>
+    <nav>
+      <a href="./index.html">Home</a>
+      <a href="./my-events.html">My Events</a>
+      <a href="./create-event.html">Create Event</a>
+      <a href="./login.html">Login</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>My Registered Events</h2>
+      <p>Here you can find all the events you are registered for.</p>
+    </section>
+
+    <section class="my-events-container">
+      <h3 class="my-events-title">Your Events</h3>
+      <div class="events-grid" id="events-grid">
+        
+        <article class="event-card">
+          <img src="https://via.placeholder.com/300x200" alt="Summer Music Festival Image" class="event-image">
+          <div class="event-details">
+            <h4 class="event-title">Summer Music Festival</h4>
+            <p class="event-date">July 15, 2025</p>
+            <p class="event-location">Central Park, New York</p>
+            <p class="event-description">Join us for an amazing summer music festival featuring top artists from around the world.</p>
+            <div class="event-actions">
+              <button class="btn-edit">Edit</button>
+              <button class="btn-delete">Delete</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="event-card">
+          <img src="https://via.placeholder.com/300x200" alt="Tech Conference Image" class="event-image">
+          <div class="event-details">
+            <h4 class="event-title">Tech Conference 2025</h4>
+            <p class="event-date">August 20, 2025</p>
+            <p class="event-location">Convention Center, San Francisco</p>
+            <p class="event-description">Annual technology conference with keynote speakers and networking opportunities.</p>
+            <div class="event-actions">
+              <button class="btn-edit">Edit</button>
+              <button class="btn-delete">Delete</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 EventHub. All rights reserved.</p>
+  </footer>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="../js/script.js"></script>
+  <script src="../js/my-events.js"></script>
+</body>
+</html>

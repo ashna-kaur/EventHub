@@ -77,6 +77,10 @@ export const notifyRealTime = (targetUserId, type, payload) => {
             // Also notify admins
             io.to('admin-alerts').emit('newAlert', notificationPayload);
             break;
+                case 'reportCreated':
+            // Notifies admins about a new report
+            io.to('admin-alerts').emit('newAlert', notificationPayload);
+            break;
         // Add other notification types here...
         default:
             console.warn(`Unknown notification type: ${type}`);

@@ -4,16 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EventHub</title>
-  <link rel="stylesheet" href="../style/style.css">
+  <link rel="stylesheet" href="../css/index.css">
+  <link rel="stylesheet" href="../css/my-events.css">
 </head>
 <body>
   <header class="navbar">
     <h1>🎟️ EventHub</h1>
     <nav>
-      <a href="#">Home</a>
-      <a href="#my-events">My Events</a>
-      <a href="#">Create</a>
-      <a href="#">Login</a>
+      <a href="./index.html">Home</a>
+      <a href="./my-events.html">My Events</a>
+      <a href="./create-event.html">Create Event</a>
+      <a href="./login.html">Login</a>
     </nav>
   </header>
 
@@ -28,9 +29,9 @@
         <div class="event-card">
           <img src="https://picsum.photos/id/1018/400/180" alt="Gala">
           <div class="event-info">
-            <h3>Gala Serale</h3>
-            <div class="event-date">📅 15 Dicembre 2024</div>
-            <p class="event-desc">Una serata elegante con cena raffinata e intrattenimento di classe mondiale.</p>
+            <h3>Evening Gala</h3>
+            <div class="event-date">📅 December 15, 2024</div>
+            <p class="event-desc">An elegant evening with refined dining and world-class entertainment.</p>
             <div class="event-location">📍 Milano</div>
           </div>
         </div>
@@ -38,9 +39,9 @@
         <div class="event-card">
           <img src="https://picsum.photos/id/1015/400/180" alt="Matrimonio">
           <div class="event-info">
-            <h3>Cerimonia Nuziale</h3>
-            <div class="event-date">📅 20 Gennaio 2025</div>
-            <p class="event-desc">Il vostro giorno speciale organizzato nei minimi dettagli per una perfezione assoluta.</p>
+            <h3>Wedding Ceremony</h3>
+            <div class="event-date">📅 January 20, 2025</div>
+            <p class="event-desc">Your special day organized with meticulous attention to detail for absolute perfection.</p>
             <div class="event-location">📍 Roma</div>
           </div>
         </div>
@@ -48,9 +49,9 @@
         <div class="event-card">
           <img src="https://picsum.photos/id/1016/400/180" alt="Conferenza">
           <div class="event-info">
-            <h3>Conferenza Aziendale</h3>
-            <div class="event-date">📅 10 Gennaio 2025</div>
-            <p class="event-desc">Eventi professionali e congressi organizzati con tecnologia all'avanguardia.</p>
+            <h3>Business Conference</h3>
+            <div class="event-date">📅 January 10, 2025</div>
+            <p class="event-desc">Professional events and conferences organized with cutting-edge technology.</p>
             <div class="event-location">📍 Torino</div>
           </div>
         </div>
@@ -58,9 +59,9 @@
         <div class="event-card">
           <img src="https://picsum.photos/id/1019/400/180" alt="Festa">
           <div class="event-info">
-            <h3>Festa Esclusiva</h3>
-            <div class="event-date">📅 25 Febbraio 2025</div>
-            <p class="event-desc">Celebrazioni private con atmosfera sofisticata e servizio impeccabile.</p>
+            <h3>Exclusive Party</h3>
+            <div class="event-date">📅 February 25, 2025</div>
+            <p class="event-desc">Private celebrations with a sophisticated atmosphere and impeccable service.</p>
             <div class="event-location">📍 Venezia</div>
           </div>
         </div>
@@ -77,8 +78,9 @@
     <p>© 2025 EventHub. All rights reserved.</p>
   </footer>
 
-  <script src="./js/script.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="../js/script.js"></script>
+  <script src="../js/socket-client.js"></script>
 </body>
 </html>
 
-l>

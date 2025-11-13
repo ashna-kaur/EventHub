@@ -10,7 +10,7 @@ const createLoader = () => {
   loader.innerHTML = `
     <div class="loader-spinner">
       <div class="spinner"></div>
-      <p>Caricamento eventi...</p>
+      <p>Loading events...</p>
     </div>
   `;
   return loader;
@@ -133,69 +133,78 @@ const showToast = (message, duration = 3000, type = "info") => {
   }, duration);
 };
 
+// Default events (fallback)
+const defaultEvents = [
+  {
+    title: "Evening Gala",
+    date: "December 15, 2024",
+    location: "Milano",
+    description: "An elegant evening with refined dining and world-class entertainment.",
+    image: "https://picsum.photos/id/1018/400/180"
+  },
+  {
+    title: "Wedding Ceremony",
+    date: "January 20, 2025",
+    location: "Roma",
+    description: "Your special day organized with meticulous attention to detail for absolute perfection.",
+    image: "https://picsum.photos/id/1015/400/180"
+  },
+  {
+    title: "Business Conference",
+    date: "January 10, 2025",
+    location: "Torino",
+    description: "Professional events and conferences organized with cutting-edge technology.",
+    image: "https://picsum.photos/id/1016/400/180"
+  },
+  {
+    title: "Exclusive Party",
+    date: "February 25, 2025",
+    location: "Venezia",
+    description: "Private celebrations with a sophisticated atmosphere and impeccable service.",
+    image: "https://picsum.photos/id/1019/400/180"
+  }
+];
+
+// Function to render events
+function renderEvents(events) {
+  eventList.innerHTML = "";
+  eventList.classList.add("events-grid");
+
+  // Staggered card rendering
+  events.forEach((event, index) => {
+    const card = createEventCard(event, index);
+    eventList.appendChild(card);
+    
+    // Trigger animation
+    setTimeout(() => {
+      card.style.animation = "cardPopIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards";
+    }, 10);
+  });
+}
+
 // Fetch and render all events
 async function loadEvents() {
   try {
-    await smoothTransition(myEventsList, eventList);
+    // First, show the default events immediately
+    renderEvents(defaultEvents);
+    showToast("📅 Showing available events", 2000, "info");
     
-    eventList.innerHTML = "";
-    const loader = createLoader();
-    eventList.appendChild(loader);
-    
-    // Simulate network delay for effect (remove in production)
-    await new Promise(resolve => setTimeout(resolve, 500));
-    
-    const response = await fetch("http://localhost:3000/api/events");
-    
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
-    }
-    
-    const events = await response.json();
-    eventList.innerHTML = "";
-    
-    if (events.length === 0) {
-      const emptyState = document.createElement("div");
-      emptyState.className = "empty-state";
-      emptyState.innerHTML = `
-        <div class="empty-state-content">
-          <h2>Nessun evento trovato</h2>
-          <p>Non ci sono eventi disponibili al momento. Torna presto!</p>
-        </div>
-      `;
-      eventList.appendChild(emptyState);
-      return;
-    }
-    
-    // Staggered card rendering
-    events.forEach((event, index) => {
-      const card = createEventCard(event, index);
-      eventList.appendChild(card);
-      
-      // Trigger animation
-      setTimeout(() => {
-        card.style.animation = "cardPopIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards";
-      }, 10);
+    // Then try to fetch from API
+    const response = await fetch("http://localhost:3001/api/events", {
+      timeout: 5000
     });
     
-    showToast(`${events.length} eventi caricati con successo!`, 2000, "success");
-    
+    if (response.ok) {
+      const events = await response.json();
+      if (events.length > 0) {
+        renderEvents(events);
+        showToast(`✓ ${events.length} eventi caricati dal server!`, 2000, "success");
+      }
+    }
   } catch (err) {
-    console.error("Failed to load events:", err);
-    eventList.innerHTML = "";
-    
-    const errorState = document.createElement("div");
-    errorState.className = "error-state";
-    errorState.innerHTML = `
-      <div class="error-state-content">
-        <h2>⚠️ Errore nel caricamento</h2>
-        <p>Non riusciamo a caricare gli eventi. Riprova più tardi.</p>
-        <button class="retry-btn" onclick="loadEvents()">Riprova</button>
-      </div>
-    `;
-    eventList.appendChild(errorState);
-    
-    showToast("Errore nel caricamento degli eventi", 3000, "error");
+    console.warn("Could not load events from server, using default events:", err);
+    // Events already displayed from defaultEvents
+    showToast("ℹ Mostrando eventi locali", 2000, "info");
   }
 }
 
@@ -203,32 +212,22 @@ async function loadEvents() {
 async function loadMyEvents() {
   try {
     await smoothTransition(eventList, myEventsList);
-    
+
     myEventsList.innerHTML = "";
     const loader = createLoader();
     myEventsList.appendChild(loader);
-    
+
     const token = localStorage.getItem('token');
-    
+
     if (!token) {
-      myEventsList.innerHTML = "";
-      const loginState = document.createElement("div");
-      loginState.className = "auth-required-state";
-      loginState.innerHTML = `
-        <div class="auth-required-content">
-          <h2>🔐 Accesso Richiesto</h2>
-          <p>Devi effettuare il login per visualizzare i tuoi eventi registrati.</p>
-          <button class="login-btn" onclick="openLoginModal()">Accedi Ora</button>
-        </div>
-      `;
-      myEventsList.appendChild(loginState);
-      showToast("Per favore accedi al tuo account", 3000, "info");
+      // No auth token – redirect the user to the login page
+      window.location.href = "./login.html";
       return;
     }
     
     await new Promise(resolve => setTimeout(resolve, 500));
     
-    const response = await fetch("http://localhost:3000/api/registrations/my-events", {
+    const response = await fetch("http://localhost:3001/api/registrations/my-events", {
       headers: {
         'Authorization': `Bearer ${token}`
       }
@@ -288,12 +287,21 @@ async function loadMyEvents() {
 
 // Modal login placeholder
 function openLoginModal() {
-  showToast("Funzionalità login non ancora implementata", 3000, "info");
+  // Redirect the user to the login page instead of simple toast
+  window.location.href = "./login.html";
 }
 
 // Event listeners
 window.addEventListener("DOMContentLoaded", () => {
-  loadEvents();
+  if (eventList) {
+    // Show default events immediately
+    renderEvents(defaultEvents);
+    
+    // Try to load from server after a short delay
+    setTimeout(() => {
+      loadEvents();
+    }, 500);
+  }
 });
 
 if (myEventsLink) {
