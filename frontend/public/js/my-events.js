@@ -6,13 +6,30 @@ document.addEventListener('DOMContentLoaded', function() {
     const eventsGrid = document.getElementById('events-grid');
     
     // Load events from localStorage
-    function loadEvents() {
-        const events = JSON.parse(localStorage.getItem('events') || '[]');
-        
-        if (events.length === 0) {
-            showEmptyState();
-        } else {
-            renderEvents(events);
+    async function loadEvents() {
+        try {
+            const response = await fetch('/api/events/myevents', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                    // Include authorization token if needed
+                    // 'Authorization': `Bearer ${localStorage.getItem('token')}`
+                }
+            });
+            const events = await response.json();
+
+            if (response.ok) {
+                if (events.length === 0) {
+                    showEmptyState();
+                } else {
+                    renderEvents(events);
+                }
+            } else {
+                throw new Error(events.message || 'Failed to fetch events');
+            }
+        } catch (error) {
+            console.error('Error loading events:', error);
+            eventsGrid.innerHTML = '\u003cp class="error-message"\u003eFailed to load events. Please try again later.\u003c/p\u003e';
         }
     }
     

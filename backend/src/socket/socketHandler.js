@@ -7,9 +7,10 @@ let io;
 export const initSocketIO = (server) => {
     io = new Server(server, {
         cors: {
-            origin: process.env.CLIENT_URL || "*", 
+            origin: process.env.CLIENT_URL || "*",
             methods: ["GET", "POST"]
-        }
+        },
+        path: '/socket.io/' // Add this line
     });
 
     io.on('connection', (socket) => {
@@ -39,7 +40,7 @@ export const initSocketIO = (server) => {
 
         // Optional: Admin joining a global alert room
         socket.on('adminConnect', () => {
-             socket.join('admin-alerts'); 
+             socket.join('admin-alerts');
         });
 
         socket.on('disconnect', () => {
@@ -59,7 +60,7 @@ export const notifyRealTime = (targetUserId, type, payload) => {
 
     // Determine the room to send the notification to
     // For user-specific notifications, the room can be the userId
-    const room = targetUserId; 
+    const room = targetUserId;
 
     // Customize notification payload based on type
     let notificationPayload = { type, payload };

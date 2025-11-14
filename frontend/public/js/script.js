@@ -190,7 +190,7 @@ async function loadEvents() {
     showToast("📅 Showing available events", 2000, "info");
     
     // Then try to fetch from API
-    const response = await fetch("http://localhost:3001/api/events", {
+    const response = await fetch("http://localhost:3002/api/events", {
       timeout: 5000
     });
     
@@ -227,7 +227,7 @@ async function loadMyEvents() {
     
     await new Promise(resolve => setTimeout(resolve, 500));
     
-    const response = await fetch("http://localhost:3001/api/registrations/my-events", {
+    const response = await fetch("http://localhost:3002/api/registrations/my-events", {
       headers: {
         'Authorization': `Bearer ${token}`
       }

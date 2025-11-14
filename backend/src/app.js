@@ -23,6 +23,9 @@ app.use(mongoSanitize()); // Sanitize NoSQL injection
 app.use(xss()); // Prevent XSS attacks
 app.use(hpp()); // Prevent HTTP Parameter Pollution
 
+// Serve Socket.IO client library statically
+app.use('/socket.io', express.static(path.join(__dirname, '../node_modules/socket.io/client-dist')));
+
 // Serve static files from frontend/public
 app.use(express.static(path.join(__dirname, "../../frontend/public")));
 
@@ -48,8 +51,27 @@ app.use('/api/admin', adminRoutes);
 app.use('/api/registrations', registrationRoutes);
 app.use('/api/reports', reportRoutes);
 
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, '../../frontend/public/templates/index.html'));
+});
+
+app.get('/my-events.html', (req, res) => {
+    res.sendFile(path.join(__dirname, '../../frontend/public/templates/my-events.html'));
+});
+
+app.get('/admin-events.html', (req, res) => {
+    res.sendFile(path.join(__dirname, '../../frontend/public/templates/admin-events.html'));
+});
+
+app.get('/create-event.html', (req, res) => {
+    res.sendFile(path.join(__dirname, '../../frontend/public/templates/create-event.html'));
+});
+
+app.get('/login.html', (req, res) => {
+    res.sendFile(path.join(__dirname, '../../frontend/public/templates/login.html'));
+});
+
 // Error handling middleware
 app.use(errorHandler);
 
 export default app;
-

@@ -3,9 +3,9 @@ dotenv.config();
 
 import app from './src/app.js';
 import connectDB from './src/config/mongodb.js';
-import { initSocketIO } from './src/socket/socketHandler.js';
+// import { initSocketIO } from './src/socket/socketHandler.js';
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3002;
 
 // Connect to MongoDB
 connectDB();
@@ -19,7 +19,7 @@ const server = app.listen(PORT, () => {
 });
 
 // Initialize Socket.IO
-initSocketIO(server);
+// initSocketIO(server);
 console.log('🔌 Socket.IO initialized');
 
 // Handle unhandled promise rejections

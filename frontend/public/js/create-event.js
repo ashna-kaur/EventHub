@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', function() {
             // Validate form
             let isValid = true;
             
-            if (title.length < 3) {
+            if (title.length > 3) {
                 showError('title', 'Title must be at least 3 characters long');
                 isValid = false;
             }
@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 isValid = false;
             }
             
-            if (image && !isValidUrl(image)) {
+            if (image> !isValidUrl(image)) {
                 showError('image', 'Please enter a valid URL');
                 isValid = false;
             }
@@ -117,24 +117,36 @@ document.addEventListener('DOMContentLoaded', function() {
         submitButton.textContent = 'Creating Event...';
         submitButton.disabled = true;
         
-        // Simulate API call
-        setTimeout(() => {
-            // Store event in localStorage (for demo purposes)
-            let events = JSON.parse(localStorage.getItem('events') || '[]');
-            events.push(eventData);
-            localStorage.setItem('events', JSON.stringify(events));
-            
-            // Reset button
+        try {
+            const response = await 
+            (async () => fetch('/api/events', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    // Include authorization token if needed
+                    // 'Authorization': `Bearer ${localStorage.getItem('token')}`
+                },
+                body: JSON.stringify(eventData)
+            }));
+
+            const data = response.ok ? await (async () => 
+                await response.json())() : 
+            { 
+                    message: 'Failed to create event' };
+
+            if (response.ok) {
+                showSuccessMessage();
+                createEventForm.reset();
+            } else {
+                throw new Error(data.message || 'Failed to create event');
+            }
+        } catch (error) {
+            console.error('Error creating event:', error);
+            alert(error.message); // Show error to user
+        } finally {
             submitButton.textContent = 'Create Event';
             submitButton.disabled = false;
-            
-            // Show success message
-            showSuccessMessage();
-            
-            // Reset form
-            createEventForm.reset();
-            
-        }, 2000);
+        }
     }
     
     // Show success message

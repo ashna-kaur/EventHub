@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 return;
             }
 
-            const response = await fetch('http://localhost:3001/api/admin/events/pending', {
+            const response = await fetch('http://localhost:3002/api/admin/events/pending', {
                 headers: {
                     'Authorization': `Bearer ${token}`
                 }
@@ -88,7 +88,7 @@ document.addEventListener('DOMContentLoaded', function() {
     async function handleEventAction(eventId, status) {
         try {
             const token = localStorage.getItem('token');
-            const response = await fetch(`http://localhost:3001/api/admin/events/${eventId}/status`, {
+            const response = await fetch(`http://localhost:3002/api/admin/events/${eventId}/status`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
