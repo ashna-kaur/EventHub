@@ -1,0 +1,10 @@
+.App {
+  min-height: 100vh;
+  background-color: #f9fafb;
+}
+
+.App input:focus,
+.App button:focus,
+.App textarea:focus {
+  outline: none;
+}
